@@ -1,0 +1,156 @@
+<router-outlet></router-outlet>
+
+<!--
+##[Esercizio 1.]
+Crea un nuovo progetto usuando la angular-cli e abilitando routing e
+sass.
+
+- ng new angular_esercizi --routing --style=scss
+___________________________________________________________________________
+
+##[Esercizio 2.]
+
+Crea un componente con angular-cli.
+
+- ng g c components/libro
+___________________________________________________________________________
+
+##[Esercizio 3.]
+
+Crea un modulo con angular-cli.
+
+-ng g m features/libri
+___________________________________________________________________________
+
+##[Esercizio 4.]
+
+Crea un service con angular-cli.
+
+-ng g s services/libro
+___________________________________________________________________________
+
+##[Esercizio 5.]
+
+Crea un service che simuli le chiamate alla api di un server per la
+gestione di una risorsa, ad esempio i libri.
+
+-src/app/services/libro.service.ts:
+
+import { Injectable } from '@angular/core';
+import { Observable, of } from 'rxjs';
+
+export interface Libro {
+  id: number;
+  titolo: string;
+  autore: string;
+  anno: number;
+}
+
+@Injectable({
+  providedIn: 'root'
+})
+export class LibroService {
+  private libri: Libro[] = [
+    { id: 1, titolo: 'Il Nome della Rosa', autore: 'Umberto Eco', anno: 1980 },
+    { id: 2, titolo: '1984', autore: 'George Orwell', anno: 1949 },
+    { id: 3, titolo: 'Il Piccolo Principe', autore: 'Antoine de Saint-Exupéry', anno: 1943 }
+  ];
+
+  constructor() { }
+
+  getLibri(): Observable<Libro[]> {
+    return of(this.libri);
+  }
+
+  getLibro(id: number): Observable<Libro | undefined> {
+    const libro = this.libri.find(l => l.id === id);
+    return of(libro);
+  }
+
+  aggiungiLibro(libro: Libro): Observable<Libro> {
+    libro.id = this.libri.length + 1;
+    this.libri.push(libro);
+    return of(libro);
+  }
+
+  aggiornaLibro(libro: Libro): Observable<Libro> {
+    const index = this.libri.findIndex(l => l.id === libro.id);
+    if (index !== -1) {
+      this.libri[index] = libro;
+    }
+    return of(libro);
+  }
+
+  eliminaLibro(id: number): Observable<boolean> {
+    const index = this.libri.findIndex(l => l.id === id);
+    if (index !== -1) {
+      this.libri.splice(index, 1);
+      return of(true);
+    }
+    return of(false);
+  }
+}
+-->
+
+<div class="container mt-4">
+  <h1 class="text-center mb-4">Esercizi Angular</h1>
+  
+  <!-- Esercizio 6 -->
+  <div class="card mb-4">
+    <div class="card-header bg-primary text-white">
+      <h5 class="mb-0">Esercizio 6 - Scritta al pulsante</h5>
+    </div>
+    <div class="card-body">
+      <button class="btn btn-primary" (click)="mostraScritta()">
+        Cliccami
+      </button>
+      
+      @if (scrittaVisibile) {
+        <div class="alert alert-success mt-3">
+          Ciao! Questa scritta appare quando premi il pulsante!
+        </div>
+      }
+    </div>
+  </div>
+  
+  <!-- Esercizio 7 -->
+  <div class="card mb-4">
+    <div class="card-header bg-success text-white">
+      <h5 class="mb-0">Esercizio 7 - Comunicazione tra componenti</h5>
+    </div>
+    <div class="card-body">
+      <app-bottone (bottonePremuto)="mostraMessaggio()"></app-bottone>
+      <app-messaggio [visibile]="messaggioVisibile"></app-messaggio>
+    </div>
+  </div>
+  
+  <!-- Esercizio 8 -->
+  <div class="card mb-4">
+    <div class="card-header bg-warning">
+      <h5 class="mb-0">Esercizio 8 - Menu a tendina semplice</h5>
+    </div>
+    <div class="card-body">
+      <app-menu-tendina 
+        [items]="opzioniMenu" 
+        placeholder="Scegli un colore"
+        (itemSelezionato)="onItemSelezionato($event)">
+      </app-menu-tendina>
+      
+      @if (selezioneCorrente) {
+        <div class="alert alert-info mt-3">
+          Hai selezionato: <strong>{{ selezioneCorrente.testo }}</strong>
+        </div>
+      }
+    </div>
+  </div>
+  
+  <!-- Esercizio 9 -->
+  <div class="card mb-4">
+    <div class="card-header bg-danger text-white">
+      <h5 class="mb-0">Esercizio 9 - Calcolatrice</h5>
+    </div>
+    <div class="card-body">
+      <app-calcolatrice></app-calcolatrice>
+    </div>
+  </div>
+</div>

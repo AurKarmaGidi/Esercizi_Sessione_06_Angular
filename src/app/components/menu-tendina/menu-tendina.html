@@ -1,0 +1,18 @@
+<div class="menu-container">
+  <!-- Pulsante del menu -->
+  <button class="menu-bottone" (click)="toggleMenu()">
+    <span>{{ selezionato ? itemCorrente?.testo : placeholder }}</span>
+    <span class="freccia">{{ aperto ? '▲' : '▼' }}</span>
+  </button>
+
+  <!-- Menu a tendina -->
+  @if (aperto) {
+    <ul class="menu-lista">
+      @for (item of items; track item.id) {
+        <li (click)="selezionaItem(item)">
+          {{ item.testo }}
+        </li>
+      }
+    </ul>
+  }
+</div>

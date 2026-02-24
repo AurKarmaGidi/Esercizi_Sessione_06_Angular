@@ -1,0 +1,71 @@
+<div class="calcolatrice">
+  <div class="menu-calcolatrice">
+    <button 
+      (click)="setModalita('normale')" 
+      [class.attivo]="modalita === 'normale'">
+      Normale
+    </button>
+    <button 
+      (click)="setModalita('scientifica')" 
+      [class.attivo]="modalita === 'scientifica'">
+      Scientifica
+    </button>
+  </div>
+
+  <div class="display">{{ display }}</div>
+
+  <div class="pulsanti">
+    <!-- Prima riga -->
+    <div class="riga">
+      <button (click)="cancella()" class="funzione">C</button>
+      <button (click)="inserisciOperatore('/')" class="operatore">/</button>
+      <button (click)="inserisciOperatore('*')" class="operatore">×</button>
+      <button (click)="inserisciOperatore('-')" class="operatore">-</button>
+    </div>
+
+    <!-- Seconda riga -->
+    <div class="riga">
+      <button (click)="inserisciNumero('7')">7</button>
+      <button (click)="inserisciNumero('8')">8</button>
+      <button (click)="inserisciNumero('9')">9</button>
+      <button (click)="inserisciOperatore('+')" class="operatore">+</button>
+    </div>
+
+    <!-- Terza riga -->
+    <div class="riga">
+      <button (click)="inserisciNumero('4')">4</button>
+      <button (click)="inserisciNumero('5')">5</button>
+      <button (click)="inserisciNumero('6')">6</button>
+      <button (click)="calcola()" class="uguale">=</button>
+    </div>
+
+    <!-- Quarta riga -->
+    <div class="riga">
+      <button (click)="inserisciNumero('1')">1</button>
+      <button (click)="inserisciNumero('2')">2</button>
+      <button (click)="inserisciNumero('3')">3</button>
+      <button (click)="punto()">.</button>
+    </div>
+
+    <!-- Quinta riga -->
+    <div class="riga">
+      <button (click)="inserisciNumero('0')" class="zero">0</button>
+    </div>
+
+    <!-- Pulsanti scientifici (solo se modalità scientifica) -->
+    @if (modalita === 'scientifica') {
+      <div class="scientifici">
+        <div class="riga">
+          <button (click)="seno()">sin</button>
+          <button (click)="coseno()">cos</button>
+          <button (click)="tangente()">tan</button>
+          <button (click)="logaritmo()">log</button>
+        </div>
+        <div class="riga">
+          <button (click)="potenza2()">x²</button>
+          <button (click)="radiceQuadrata()">√</button>
+        </div>
+      </div>
+    }
+  </div>
+</div>
